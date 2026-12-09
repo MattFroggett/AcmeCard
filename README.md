@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AcmeCard Payments (demo)
 
-## Getting Started
+A fictional B2B merchant-services site (card machines, online payments, pricing) with an AI quote assistant as the top of the funnel. Next.js 16 (App Router, Cache Components) + Tailwind 4 + AI SDK 7 via Vercel AI Gateway.
 
-First, run the development server:
+## Pages
+
+| Route | What it is |
+| --- | --- |
+| `/` | Accepting payments landing. The hero prompt box hands off straight into the AI quote |
+| `/card-machines` | Device range (driven by `src/lib/pricing.ts`) |
+| `/online-payments` | Gateway, pay by link, subscriptions |
+| `/pricing` | Live calculator + rate card |
+| `/industries/[slug]` | `hospitality`, `retail`, `professional-services` |
+| `/quote` | **AI quote assistant** (full-screen, mobile-first) |
+
+## The quote assistant
+
+Replaces a multi-page "pick your turnover band → pick your average sale → pick your MCC → …" tool with a single conversation that:
+
+- extracts several facts from one sentence ("café in Leeds, ~15k a month") instead of asking one at a time
+- reads a **photo or PDF of the current provider's statement** to pre-fill turnover, average sale and current costs
+- asks at most one question per turn, as **tappable buttons** (`askChoice` client-side tool)
+- shows an **itemised quote** inline (`generateQuote`, computed deterministically by `src/lib/pricing.ts`, never by the model), including savings vs the current provider and the exit-fee contribution
+- captures contact details in an inline, pre-filled form and submits a lead with a handover summary (`collectContactDetails` → `submitEnquiry`)
+- routes > £6.5m turnover to a corporate relationship manager instead of quoting
+
+Key files: `src/lib/quote-agent.ts` (tools + instructions), `src/app/api/quote/route.ts`, `src/components/quote-chat.tsx`.
+
+Deep links: `/quote?q=I%20run%20a%20pub` pre-sends a message; `/quote?upload=1` highlights the statement upload.
+
+## Running locally
 
 ```bash
+npm install
+echo "AI_GATEWAY_API_KEY=..." >> .env.local   # Vercel AI Gateway key
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Optional: `QUOTE_AGENT_MODEL` (default `anthropic/claude-haiku-5.5`, chosen for speed).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+On Vercel, no key is needed: link the project and AI Gateway authenticates via OIDC.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+All rates and figures are illustrative.
