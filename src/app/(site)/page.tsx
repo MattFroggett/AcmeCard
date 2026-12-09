@@ -29,7 +29,7 @@ export default function Home() {
         <div className="relative mx-auto max-w-7xl px-4 md:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
           <div className="animate-rise">
             <Eyebrow tone="light">Accepting payments</Eyebrow>
-            <h1 className="font-display mt-5 text-[44px] leading-[0.98] sm:text-7xl font-extrabold text-white text-balance">
+            <h1 className="font-display mt-5 text-4xl leading-[0.98] sm:text-6xl font-extrabold text-white text-balance">
               Get paid faster. <span className="text-cyan">Pay less</span> to do it.
             </h1>
             <p className="mt-5 text-lg sm:text-xl text-white/75 max-w-xl leading-relaxed">
