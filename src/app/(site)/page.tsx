@@ -22,10 +22,8 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-navy">
+      <section className="relative overflow-hidden bg-[#002d20]">
         <div className="absolute inset-0 bg-grid" />
-        <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-cyan/30 blur-3xl" />
-        <div className="absolute right-0 -bottom-40 h-[28rem] w-[28rem] rounded-full bg-[#0077b6]/50 blur-3xl" />
         <div className="relative mx-auto max-w-7xl px-4 md:px-6 pt-12 pb-16 sm:pt-20 sm:pb-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
           <div className="animate-rise">
             <Eyebrow tone="light">Accepting payments</Eyebrow>
